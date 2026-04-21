@@ -1,0 +1,45 @@
+goal: Implement Phase 2 Community Voting for Artaura - adding /vote page, /api/vote endpoint, Playwright tests, and council dashboard updates
+
+constraints:
+  - In-memory state management
+  - No new runtime dependencies beyond playwright
+  - Must integrate with existing MVP components
+  - Mock area population data
+
+acceptance_criteria:
+  - /vote page displays pending submissions with endorse/pass buttons
+  - POST /api/vote records vote and prevents duplicate voting
+  - Vote count updates in real-time
+  - Council dashboard shows endorsement counts and threshold filter
+  - All routes return 200 (smoke tests)
+  - Playwright tests pass for voting flow
+  - CI/CD pipeline includes test stage
+
+ontology_schema:
+  Vote:
+    id: string
+    submissionId: string
+    voterEmail: string
+    vote: endorse|pass
+    timestamp: Date
+  Submission:
+    endorsementCount: number
+    passCount: number
+    communityThreshold: number
+    thresholdMet: boolean
+
+evaluation_principles:
+  - Functional completeness: All voting features implemented
+  - Test coverage: Playwright tests for critical paths
+  - Integration: Works with existing MVP
+  - Build quality: No lint errors
+
+exit_conditions:
+  - /vote page loads and displays submissions
+  - Voting flow works (endorse and pass)
+  - Duplicate vote prevention works
+  - Council dashboard shows vote counts
+  - Playwright tests pass
+  - Build passes with no errors
+
+project_type: brownfield
